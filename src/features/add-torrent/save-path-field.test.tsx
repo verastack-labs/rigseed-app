@@ -28,7 +28,7 @@ describe('SavePathField', () => {
     expect(hint).toHaveTextContent('not enough room')
     // The colour is the signal at a glance, the role is the signal for anyone
     // not looking at colours.
-    expect(hint.className).toContain('text-warn')
+    expect(hint.className).toContain('text-warn-text')
   })
 
   it('stays quiet when it fits', () => {

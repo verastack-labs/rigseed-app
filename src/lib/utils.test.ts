@@ -20,7 +20,7 @@ describe('cn', () => {
     // If tailwind-merge did not know these are the same utility group, it would
     // return both classes. This is what proves the custom palette is wired up.
     expect(cn('bg-surface', 'bg-surface2')).toBe('bg-surface2')
-    expect(cn('text-text-dim', 'text-accent')).toBe('text-accent')
+    expect(cn('text-text-dim', 'text-accent-text')).toBe('text-accent-text')
   })
 })
 

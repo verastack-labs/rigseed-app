@@ -388,7 +388,7 @@ export function Search() {
       {problem ? (
         <div className="shrink-0 px-6 pt-5">
           <div className="flex items-start gap-3 rounded-xl border border-warn bg-warn-soft px-4 py-3.5">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warn/15 text-warn">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warn/15 text-warn-text">
               <icons.logs className="size-4" strokeWidth={2} />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1">

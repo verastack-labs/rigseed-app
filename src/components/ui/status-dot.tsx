@@ -20,10 +20,10 @@ const DOT: Record<StatusTone, string> = {
 }
 
 const TEXT: Record<StatusTone, string> = {
-  accent: 'text-accent',
-  accent2: 'text-accent2',
-  warn: 'text-warn',
-  danger: 'text-danger',
+  accent: 'text-accent-text',
+  accent2: 'text-accent2-text',
+  warn: 'text-warn-text',
+  danger: 'text-danger-text',
   muted: 'text-text-dim',
 }
 

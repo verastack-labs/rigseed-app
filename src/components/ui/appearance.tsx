@@ -131,8 +131,8 @@ export function Appearance({
           'ml-2.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border',
           'transition-colors duration-quick',
           open
-            ? 'bg-accent-soft border-accent text-accent'
-            : 'bg-surface2 border-line text-text-dim hover:text-accent',
+            ? 'bg-accent-soft border-accent text-accent-text'
+            : 'bg-surface2 border-line text-text-dim hover:text-accent-text',
         )}
       >
         <svg

@@ -23,7 +23,7 @@ describe('Button', () => {
 
     rerender(<Button variant="danger">Remove</Button>)
     const danger = screen.getByRole('button')
-    expect(danger.className).toContain('text-danger')
+    expect(danger.className).toContain('text-danger-text')
     expect(danger.className).not.toContain('bg-accent ')
   })
 

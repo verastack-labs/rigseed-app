@@ -75,7 +75,7 @@ export function TabBar<T extends string = string>({
               'inline-flex items-center gap-[7px] border-none border-b-2 bg-transparent',
               'px-[15px] py-[11px] font-sans text-[12.5px] font-semibold whitespace-nowrap',
               'transition-[color,border-color] duration-quick',
-              on ? 'border-accent text-accent' : 'text-text-dim border-transparent',
+              on ? 'border-accent text-accent-text' : 'text-text-dim border-transparent',
             )}
           >
             {tab.icon}

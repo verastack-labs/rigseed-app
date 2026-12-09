@@ -127,7 +127,7 @@ export function Dialog({
             <span
               className={cn(
                 'mt-0.5 flex size-[34px] shrink-0 items-center justify-center rounded-[10px]',
-                tone === 'danger' ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent',
+                tone === 'danger' ? 'bg-danger-soft text-danger-text' : 'bg-accent-soft text-accent-text',
               )}
             >
               {icon}

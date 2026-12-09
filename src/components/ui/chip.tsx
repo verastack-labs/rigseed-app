@@ -38,7 +38,7 @@ export function Chip({
         'bg-surface2 rounded-chip inline-flex items-center gap-[7px] border px-[11px] py-1.5',
         'font-sans text-[12px] font-semibold whitespace-nowrap',
         'transition-[background-color,border-color,color] duration-quick',
-        selected ? 'bg-accent-soft border-accent text-accent' : 'border-line text-text-dim',
+        selected ? 'bg-accent-soft border-accent text-accent-text' : 'border-line text-text-dim',
         !selected && 'hover:border-accent',
         dashed ? 'border-dashed' : 'border-solid',
         className,

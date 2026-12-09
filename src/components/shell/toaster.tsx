@@ -64,7 +64,7 @@ function Toast({ notice, onDismiss }: { notice: Notice; onDismiss: () => void })
         aria-hidden="true"
         // The nudge only makes sense while top-aligned, where it drops the
         // glyph onto the text baseline. Centred it would undo the centring.
-        className={cn('shrink-0', tall && 'mt-px', warn ? 'text-warn' : 'text-accent2')}
+        className={cn('shrink-0', tall && 'mt-px', warn ? 'text-warn-text' : 'text-accent2-text')}
       >
         <Icon className="size-[15px]" strokeWidth={2} />
       </span>

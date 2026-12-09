@@ -55,7 +55,7 @@ function RateCard({ label, tone, current, session, history, children }: RateCard
           <span
             className={cn(
               'font-mono text-[20px] font-semibold',
-              tone === 'accent' ? 'text-accent' : 'text-accent2',
+              tone === 'accent' ? 'text-accent-text' : 'text-accent2-text',
             )}
           >
             {formatSpeed(current)}

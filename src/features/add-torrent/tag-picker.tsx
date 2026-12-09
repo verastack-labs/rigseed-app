@@ -101,7 +101,7 @@ export function TagPicker({ tags, value, onChange, onCreate }: TagPickerProps) {
           </div>
 
           {taken ? (
-            <span role="alert" className="font-mono text-[10.5px] text-danger">
+            <span role="alert" className="font-mono text-[10.5px] text-danger-text">
               {trimmed} already exists
             </span>
           ) : null}

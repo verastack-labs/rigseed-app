@@ -18,7 +18,7 @@
  * the mark it separates nothing and reads as a stray curve under the plant.
  * It was tried at two widths before that became obvious.
  *
- * Everything is `currentColor`, and the rail wraps this in `text-accent`, so
+ * Everything is `currentColor`, and the rail wraps this in `text-accent-text`, so
  * the mark follows the chosen accent through the cascade with no work of its
  * own. That is the same mechanism the whole app uses, and the reason this is
  * a component rather than an image.

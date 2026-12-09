@@ -74,7 +74,7 @@ export function SavePathField({
       {hint ? (
         <span
           role={tooBig ? 'alert' : undefined}
-          className={cn('font-mono text-[10.5px]', tooBig ? 'text-warn' : 'text-text-dimmer')}
+          className={cn('font-mono text-[10.5px]', tooBig ? 'text-warn-text' : 'text-text-dimmer')}
         >
           {hint}
           {tooBig ? ' · not enough room' : ''}

@@ -32,7 +32,7 @@ export function RailItem({ icon, label, active, expanded, onClick, className }: 
       className={cn(
         'flex h-10 w-full items-center gap-[11px] overflow-hidden rounded-xl border-none px-2 text-left',
         'transition-colors duration-quick',
-        active ? 'bg-accent-soft text-accent' : 'text-text-dim bg-transparent hover:bg-surface2 hover:text-text',
+        active ? 'bg-accent-soft text-accent-text' : 'text-text-dim bg-transparent hover:bg-surface2 hover:text-text',
         className,
       )}
     >

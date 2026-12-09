@@ -40,7 +40,7 @@ export function Disclosure({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-md px-[9px] pb-1 text-left transition-colors duration-quick hover:text-accent"
+        className="flex items-center gap-1.5 rounded-md px-[9px] pb-1 text-left transition-colors duration-quick hover:text-accent-text"
       >
         <ChevronDown
           className={cn(

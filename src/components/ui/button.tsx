@@ -29,10 +29,10 @@ const buttonVariants = cva(
       variant: {
         primary: 'bg-accent text-accent-on border-accent font-bold hover:brightness-[1.07]',
         secondary:
-          'bg-surface2 text-text border-line font-semibold hover:bg-accent-soft hover:text-accent',
+          'bg-surface2 text-text border-line font-semibold hover:bg-accent-soft hover:text-accent-text',
         ghost:
           'text-text-dim border-transparent bg-transparent font-semibold hover:bg-surface2 hover:text-text',
-        danger: 'bg-surface2 text-danger border-line font-semibold hover:bg-danger-soft',
+        danger: 'bg-surface2 text-danger-text border-line font-semibold hover:bg-danger-soft',
       },
       size: {
         sm: 'px-[12px] py-[7px] text-[11.5px]',

@@ -25,12 +25,12 @@ export function ConnectionChip({ state, onClick, className }: ConnectionChipProp
     state.status === 'connected'
       ? {
           label: state.label,
-          tone: 'text-accent2',
+          tone: 'text-accent2-text',
           title: `qBittorrent ${state.version}, Web API ${state.webApiVersion}`,
         }
       : state.status === 'connecting'
         ? { label: 'Connecting…', tone: 'text-text-dimmer', title: 'Looking for a daemon' }
-        : { label: 'Sample data', tone: 'text-warn', title: state.reason }
+        : { label: 'Sample data', tone: 'text-warn-text', title: state.reason }
 
   return (
     <button

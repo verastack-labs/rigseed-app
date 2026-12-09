@@ -168,7 +168,7 @@ export function FilesTab({
               className={cn(
                 'rounded-md px-2.5 py-1 text-[11px] font-semibold',
                 'bg-surface2 text-text-dim transition-colors duration-quick',
-                'hover:text-accent disabled:pointer-events-none disabled:opacity-45',
+                'hover:text-accent-text disabled:pointer-events-none disabled:opacity-45',
               )}
             >
               {option.label}
@@ -249,7 +249,7 @@ export function FilesTab({
                     aria-expanded={isOpen}
                     aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${node.name}`}
                     onClick={() => toggleFolder(node.path)}
-                    className="-m-1 shrink-0 rounded p-1 text-text-dimmer transition-colors duration-fast hover:text-accent"
+                    className="-m-1 shrink-0 rounded p-1 text-text-dimmer transition-colors duration-fast hover:text-accent-text"
                   >
                     <icons.chevronRight
                       className={cn(
@@ -270,7 +270,7 @@ export function FilesTab({
                     <icons.folderOpen
                       className={cn(
                         'size-[13px] shrink-0',
-                        skipped ? 'text-text-dimmer' : 'text-accent',
+                        skipped ? 'text-text-dimmer' : 'text-accent-text',
                       )}
                       strokeWidth={2}
                     />
@@ -278,7 +278,7 @@ export function FilesTab({
                     <icons.folder
                       className={cn(
                         'size-[13px] shrink-0',
-                        skipped ? 'text-text-dimmer' : 'text-accent',
+                        skipped ? 'text-text-dimmer' : 'text-accent-text',
                       )}
                       strokeWidth={2}
                     />

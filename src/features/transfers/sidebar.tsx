@@ -160,13 +160,13 @@ export function Sidebar({
         <Card padding="row">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
-              <icons.download className="size-[13px] shrink-0 text-accent" strokeWidth={2} />
+              <icons.download className="size-[13px] shrink-0 text-accent-text" strokeWidth={2} />
               <span className="flex-1 text-[11px] text-text-dim">Down</span>
               <DataValue tone="accent">{formatSpeed(downSpeed)}</DataValue>
             </div>
             <div className="flex items-center gap-2">
               <icons.download
-                className="size-[13px] shrink-0 rotate-180 text-accent2"
+                className="size-[13px] shrink-0 rotate-180 text-accent2-text"
                 strokeWidth={2}
               />
               <span className="flex-1 text-[11px] text-text-dim">Up</span>

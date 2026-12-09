@@ -102,7 +102,7 @@ export function AddFab({ onSelect, offline, className }: AddFabProps) {
                   'flex size-[42px] items-center justify-center border-line bg-surface text-text-dim',
                   'rounded-full border shadow-[var(--shadow-float)] backdrop-blur-[8px]',
                   'transition-[background-color,color,transform] duration-quick',
-                  'hover:bg-accent-hover hover:text-accent motion-safe:hover:scale-[1.08]',
+                  'hover:bg-accent-hover hover:text-accent-text motion-safe:hover:scale-[1.08]',
                 )}
               >
                 <option.Icon className="size-[17px]" strokeWidth={2} />

@@ -29,7 +29,7 @@ describe('ConfirmDialog', () => {
     render(
       <ConfirmDialog {...base} onCancel={vi.fn()} onConfirm={vi.fn()} confirmLabel="Remove" />,
     )
-    expect(screen.getByRole('button', { name: 'Remove' }).className).toContain('text-danger')
+    expect(screen.getByRole('button', { name: 'Remove' }).className).toContain('text-danger-text')
   })
 
   it('uses a primary button when the ask is not destructive', () => {

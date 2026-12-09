@@ -25,6 +25,6 @@ describe('StatCard', () => {
 
   it('tones the value without touching the label', () => {
     render(<StatCard label="Down" value="12.4 MB/s" tone="accent" />)
-    expect(screen.getByText('12.4 MB/s').className).toContain('text-accent')
+    expect(screen.getByText('12.4 MB/s').className).toContain('text-accent-text')
   })
 })

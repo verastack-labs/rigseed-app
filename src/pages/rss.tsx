@@ -321,7 +321,7 @@ export function Rss() {
               placeholder="https://example.org/rss.xml"
             />
             {feedUrl.trim().length > 0 && !urlLooksRight ? (
-              <span className="text-[11.5px] text-danger">
+              <span className="text-[11.5px] text-danger-text">
                 Needs to start with http:// or https://
               </span>
             ) : null}

@@ -98,7 +98,7 @@ export function PeersTab({ peers, onBan }: PeersTabProps) {
             <span
               className={cn(
                 'text-right font-mono text-[10.5px]',
-                peer.dl_speed > 0 ? 'text-accent' : 'text-text-dimmer',
+                peer.dl_speed > 0 ? 'text-accent-text' : 'text-text-dimmer',
               )}
             >
               {formatSpeed(peer.dl_speed)}
@@ -106,7 +106,7 @@ export function PeersTab({ peers, onBan }: PeersTabProps) {
             <span
               className={cn(
                 'text-right font-mono text-[10.5px]',
-                peer.up_speed > 0 ? 'text-accent2' : 'text-text-dimmer',
+                peer.up_speed > 0 ? 'text-accent2-text' : 'text-text-dimmer',
               )}
             >
               {formatSpeed(peer.up_speed)}

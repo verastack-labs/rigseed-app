@@ -42,7 +42,7 @@ export function PluginSource({ className }: PluginSourceProps) {
       <button
         type="button"
         onClick={() => void openUrl(PLUGIN_LIST)}
-        className="rounded text-[11px] font-semibold text-accent underline underline-offset-2 transition-colors duration-quick hover:text-accent2"
+        className="rounded text-[11px] font-semibold text-accent-text underline underline-offset-2 transition-colors duration-quick hover:text-accent2-text"
       >
         Where to get plugins
       </button>

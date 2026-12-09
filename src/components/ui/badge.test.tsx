@@ -17,7 +17,7 @@ describe('Badge', () => {
   it('uses the danger tone rather than the accent for danger', () => {
     render(<Badge tone="danger">Error</Badge>)
     const cls = screen.getByText('Error').className
-    expect(cls).toContain('text-danger')
-    expect(cls).not.toContain('text-accent')
+    expect(cls).toContain('text-danger-text')
+    expect(cls).not.toContain('text-accent-text')
   })
 })

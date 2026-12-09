@@ -39,7 +39,7 @@ export function PythonSource({ className }: PythonSourceProps) {
       <button
         type="button"
         onClick={() => void openUrl(PYTHON_DOWNLOADS)}
-        className="rounded text-[11px] font-semibold text-accent underline underline-offset-2 transition-colors duration-quick hover:text-accent2"
+        className="rounded text-[11px] font-semibold text-accent-text underline underline-offset-2 transition-colors duration-quick hover:text-accent2-text"
       >
         Get Python
       </button>

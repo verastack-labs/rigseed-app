@@ -22,6 +22,6 @@ describe('EmptyState', () => {
 
   it('tones the tile for a warning state', () => {
     const { container } = render(<EmptyState title="Search unavailable" icon={<i />} tone="warn" />)
-    expect(container.querySelector('span')?.className).toContain('text-warn')
+    expect(container.querySelector('span')?.className).toContain('text-warn-text')
   })
 })

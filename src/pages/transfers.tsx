@@ -328,7 +328,7 @@ export function Transfers() {
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="rounded-lg bg-accent-soft px-4 py-2 text-[12.5px] font-semibold text-accent transition-colors duration-quick hover:bg-accent hover:text-accent-on"
+                    className="rounded-lg bg-accent-soft px-4 py-2 text-[12.5px] font-semibold text-accent-text transition-colors duration-quick hover:bg-accent hover:text-accent-on"
                   >
                     Clear filters
                   </button>

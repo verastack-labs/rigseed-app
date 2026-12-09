@@ -96,7 +96,7 @@ export function DetailHeader({
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             onClick={toggle}
-            className="flex size-[30px] items-center justify-center rounded-lg border border-line bg-surface2 text-text-dim transition-colors duration-quick hover:text-accent"
+            className="flex size-[30px] items-center justify-center rounded-lg border border-line bg-surface2 text-text-dim transition-colors duration-quick hover:text-accent-text"
           >
             <MoreVertical className="size-4" strokeWidth={2} />
           </button>

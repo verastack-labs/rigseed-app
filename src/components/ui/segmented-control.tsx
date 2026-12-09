@@ -70,7 +70,7 @@ export function SegmentedControl<T extends string = string>({
               'inline-flex items-center gap-1.5 rounded-md border-none font-semibold whitespace-nowrap',
               'transition-colors duration-quick',
               size === 'sm' ? 'px-[9px] py-[5px] text-[11.5px]' : 'px-3 py-1.5 text-[12px]',
-              on ? 'bg-accent-soft text-accent' : 'text-text-dim bg-transparent',
+              on ? 'bg-accent-soft text-accent-text' : 'text-text-dim bg-transparent',
             )}
           >
             {opt.icon}

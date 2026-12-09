@@ -109,7 +109,7 @@ export function TrackersTab({ trackers, onAdd, onRemove }: TrackersTabProps) {
                   title={tracker.msg}
                   className={cn(
                     'min-w-0 flex-1 truncate text-[11.5px]',
-                    tracker.status === 4 ? 'text-danger' : 'text-text-dimmer',
+                    tracker.status === 4 ? 'text-danger-text' : 'text-text-dimmer',
                   )}
                 >
                   {tracker.msg || '—'}
@@ -121,7 +121,7 @@ export function TrackersTab({ trackers, onAdd, onRemove }: TrackersTabProps) {
                     type="button"
                     aria-label={`Remove ${tracker.url}`}
                     onClick={() => onRemove(tracker.url)}
-                    className="shrink-0 text-[11px] font-semibold text-text-dimmer opacity-0 transition-opacity duration-quick group-hover:opacity-100 hover:text-danger focus-visible:opacity-100"
+                    className="shrink-0 text-[11px] font-semibold text-text-dimmer opacity-0 transition-opacity duration-quick group-hover:opacity-100 hover:text-danger-text focus-visible:opacity-100"
                   >
                     Remove
                   </button>
