@@ -47,6 +47,8 @@
      Accent2 drives upload, seeding, peer progress, the connected tick. */
   --color-accent: var(--accent);
   --color-accent2: var(--accent2);
+  --color-accent-text: var(--accent-text);
+  --color-accent2-text: var(--accent2-text);
   --color-accent-on: var(--accent-on);
   --color-accent-soft: var(--accent-soft);
   --color-accent2-soft: var(--accent2-soft);
@@ -54,6 +56,9 @@
 
   /* Status. Never the accent. */
   --color-ok: var(--ok);
+  --color-ok-text: var(--ok-text);
+  --color-warn-text: var(--warn-text);
+  --color-danger-text: var(--danger-text);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);

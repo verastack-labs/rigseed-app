@@ -25,12 +25,18 @@
   --border: #34373C;
 
   --text: #E9E8E6;
-  --text-dim: #979A9F;
-  --text-dimmer: #6A6D73;
+  /* Both dim tones lifted for WCAG 2.2 AA (4.5:1). #979A9F and #6A6D73 fell to
+     4.1 and 2.2 on the tinted raised surfaces under the warmer accents. These
+     clear 4.5:1 on the page, sidebar and both surfaces for all eight accents. */
+  --text-dim: #BFC1C5;
+  --text-dimmer: #A3A6AB;
   --accent-on: #14181C;
 
   --danger: #C86B60;
   --warn: #C79A3E;
+  /* Was referenced by --color-ok and text-ok but never defined, so "ok" text
+     silently fell back to the inherited colour. Same value as the site. */
+  --ok: #7FA87F;
   --shadow-color: rgba(0, 0, 0, 0.5);
 
   --tint-bg: 7%;
@@ -48,12 +54,16 @@
   --border: #E0E0DE;
 
   --text: #232527;
-  --text-dim: #7E8288;
-  --text-dimmer: #A9ADB2;
+  /* Darkened for WCAG 2.2 AA (4.5:1). #7E8288 and #A9ADB2 measured 2.9 and 1.7
+     on the tinted sidebar, so in light mode the section labels, sizes and
+     hints were close to invisible. */
+  --text-dim: #3F4349;
+  --text-dimmer: #53585F;
   --accent-on: #FFFFFF;
 
   --danger: #B4503F;
   --warn: #9A7420;
+  --ok: #4C7A4C;
   --shadow-color: rgba(40, 50, 60, 0.14);
 
   --tint-bg: 9%;
@@ -102,6 +112,18 @@
   --surface:    color-mix(in srgb, var(--accent) var(--tint-surface),  var(--base-surface));
   --surface2:   color-mix(in srgb, var(--accent) var(--tint-surface2), var(--base-surface2));
   --line:       color-mix(in srgb, var(--accent) var(--tint-border),   var(--border));
+
+  /* Accent and accent2 as text. The bare accents are tuned for fills, rings
+     and bars, and as small text they fell under 4.5:1 for most accents (down
+     to 2.5 on a selected row). Halfway to the body text clears 4.5:1 on every
+     surface, selected rows included, for all eight accents in both modes. */
+  --accent-text:  color-mix(in srgb, var(--accent)  50%, var(--text));
+  --accent2-text: color-mix(in srgb, var(--accent2) 50%, var(--text));
+  /* The same for the status colours, which fell to 3.1 to 4.3 as small text
+     on their own soft fills and on the tinted sidebar. */
+  --ok-text:      color-mix(in srgb, var(--ok)      60%, var(--text));
+  --warn-text:    color-mix(in srgb, var(--warn)    60%, var(--text));
+  --danger-text:  color-mix(in srgb, var(--danger)  60%, var(--text));
 
   --accent-soft:  color-mix(in srgb, var(--accent)  18%, transparent);
   --accent2-soft: color-mix(in srgb, var(--accent2) 18%, transparent);
