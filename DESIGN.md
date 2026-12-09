@@ -8,8 +8,8 @@ colors:
   surface-raised: "#2A2C31"
   border: "#34373C"
   text-primary: "#E9E8E6"
-  text-secondary: "#979A9F"
-  text-muted: "#6A6D73"
+  text-secondary: "#BFC1C5"
+  text-muted: "#A3A6AB"
   accent: "#7FA2BC"
   accent-secondary: "#C97B63"
   accent-on: "#14181C"
@@ -127,7 +127,7 @@ Dark mode:
 
 ```
 --base-bg: #191A1C;   --base-sidebar: #141517;  --base-surface: #212327;  --base-surface2: #2A2C31;
---border: #34373C;    --text: #E9E8E6;          --text-dim: #979A9F;      --text-dimmer: #6A6D73;
+--border: #34373C;    --text: #E9E8E6;          --text-dim: #BFC1C5;      --text-dimmer: #A3A6AB;
 --accent-on: #14181C; --shadow-color: rgba(0,0,0,0.5);
 --ok: #7FA87F;        --warn: #C79A3E;          --danger: #C0563C;
 tint: bg 7% · sidebar 9% · surface 8% · surface2 10% · border 14%
@@ -137,7 +137,7 @@ Light mode:
 
 ```
 --base-bg: #F6F6F5;   --base-sidebar: #EFEFEE;  --base-surface: #FFFFFF;  --base-surface2: #F9F9F8;
---border: #E0E0DE;    --text: #232527;          --text-dim: #7E8288;      --text-dimmer: #A9ADB2;
+--border: #E0E0DE;    --text: #232527;          --text-dim: #3F4349;      --text-dimmer: #53585F;
 --accent-on: #FFFFFF; --shadow-color: rgba(40,50,60,0.14);
 --ok: #4C7A4C;        --warn: #9A7420;          --danger: #B04A31;
 tint: bg 9% · sidebar 12% · surface 4% · surface2 8% · border 22%
@@ -156,6 +156,18 @@ tint: bg 9% · sidebar 12% · surface 4% · surface2 8% · border 22%
 --warn-soft:    color-mix(in srgb, var(--warn)   14%, transparent);
 --danger-soft:  color-mix(in srgb, var(--danger) 14%, transparent);
 ```
+
+Text tokens. The raw accents and status colours are tuned for fills, rings and bars; as small text they fall under WCAG AA. Text in those colours uses a version pulled toward `--text`, which clears 4.5:1 on every surface, selected rows included, for all eight accents in both modes:
+
+```css
+--accent-text:  color-mix(in srgb, var(--accent)  50%, var(--text));
+--accent2-text: color-mix(in srgb, var(--accent2) 50%, var(--text));
+--ok-text:      color-mix(in srgb, var(--ok)      60%, var(--text));
+--warn-text:    color-mix(in srgb, var(--warn)    60%, var(--text));
+--danger-text:  color-mix(in srgb, var(--danger)  60%, var(--text));
+```
+
+Use `text-accent-text`, `text-danger-text` and so on for words; keep `bg-accent`, `border-accent` and the rest for shapes.
 
 `color-mix` in sRGB is what the prototypes use. Reproduce it with CSS variables on a `[data-mode][data-accent]` wrapper rather than computing colour in JS, so a mode or accent change is one attribute write and no re-render.
 
