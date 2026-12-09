@@ -26,9 +26,9 @@ const LEVELS: { key: LogLevel; label: string; tone: 'dimmer' | 'accent' | 'warn'
 
 const TONE_TEXT = {
   dimmer: 'text-text-dim',
-  accent: 'text-accent',
-  warn: 'text-warn',
-  danger: 'text-danger',
+  accent: 'text-accent-text',
+  warn: 'text-warn-text',
+  danger: 'text-danger-text',
 } as const
 
 /** `HH:MM:SS` local, from the API's unix seconds. */
@@ -164,7 +164,9 @@ export function Logs() {
           className={cn(
             'flex items-center gap-2 rounded-lg border px-3 py-[7px] text-[11.5px] font-semibold',
             'transition-colors duration-quick',
-            following ? 'border-accent bg-accent-soft text-accent' : 'border-line text-text-dim',
+            following
+              ? 'border-accent bg-accent-soft text-accent-text'
+              : 'border-line text-text-dim',
           )}
         >
           <span
@@ -182,11 +184,19 @@ export function Logs() {
         </IconButton>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+      {/* Focusable so the keyboard can scroll it: a log has no controls inside
+          for focus to land on, so without this it could only be scrolled with a
+          mouse. */}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Log entries"
+        className="min-h-0 flex-1 overflow-y-auto px-6 py-4"
+      >
         {!loaded ? (
           <Skeleton rows={10} rowHeight={30} />
         ) : error && entries.length === 0 ? (
-          <p className="text-[12.5px] text-danger">Could not read the log: {error}</p>
+          <p className="text-[12.5px] text-danger-text">Could not read the log: {error}</p>
         ) : tab === 'messages' ? (
           <Card title="Messages" api="log/main" padding="none">
             <div className="grid grid-cols-[116px_92px_1fr] gap-2 border-b border-line bg-surface2 px-4 py-2 text-[9.5px] font-bold tracking-[0.08em] text-text-dimmer uppercase">

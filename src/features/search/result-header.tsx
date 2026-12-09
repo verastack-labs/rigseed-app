@@ -44,9 +44,13 @@ function Caret({ direction }: { direction: 'asc' | 'desc' }) {
  * Sortable column headings.
  *
  * Buttons rather than a div with a click handler, so the keyboard reaches them
- * and Enter works without anything being written for it. `aria-sort` on the
- * cell is what a screen reader announces, and it is the only part of this that
- * is not visible.
+ * and Enter works without anything being written for it.
+ *
+ * A labelled group of buttons, not role="row" and "columnheader": the results
+ * under it are expandable rows of buttons, not a table, and a row with no
+ * table around it is invalid ARIA that screen readers handle unpredictably.
+ * The sort state is in each button's name instead, and aria-pressed marks the
+ * sorted column.
  *
  * No table library. Five columns, one sort, entirely client-side; a table
  * package would add a dependency and a mental model to a component that is one
@@ -55,7 +59,8 @@ function Caret({ direction }: { direction: 'asc' | 'desc' }) {
 export function ResultHeader({ sort, onSort, className }: ResultHeaderProps) {
   return (
     <div
-      role="row"
+      role="group"
+      aria-label="Sort results"
       className={cn(
         'grid gap-2 border-b border-line bg-surface2 px-4 py-2',
         'text-[9.5px] font-bold tracking-[0.08em] text-text-dimmer uppercase',
@@ -66,15 +71,16 @@ export function ResultHeader({ sort, onSort, className }: ResultHeaderProps) {
       {HEADINGS.map(({ key, label, align }) => {
         const active = sort.key === key
         return (
-          <div
-            key={key}
-            role="columnheader"
-            aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}
-            className={cn('min-w-0', align === 'right' && 'text-right')}
-          >
+          <div key={key} className={cn('min-w-0', align === 'right' && 'text-right')}>
             <button
               type="button"
               onClick={() => onSort(nextSort(sort, key))}
+              aria-pressed={active}
+              aria-label={
+                active
+                  ? `${label}, sorted ${sort.direction === 'asc' ? 'ascending' : 'descending'}`
+                  : `Sort by ${label}`
+              }
               title={
                 active
                   ? `Sorted by ${sortLabel(sort)}. Click to reverse.`
@@ -85,7 +91,7 @@ export function ResultHeader({ sort, onSort, className }: ResultHeaderProps) {
                 'tracking-[inherit] uppercase',
                 'transition-colors duration-quick hover:text-text',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                active && 'text-accent',
+                active && 'text-accent-text',
                 align === 'right' && 'flex-row-reverse',
               )}
             >
