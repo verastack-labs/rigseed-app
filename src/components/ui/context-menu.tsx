@@ -295,10 +295,10 @@ function Submenu({
                 child.onSelect?.()
                 onCloseAll()
               }}
-              className={cn(ROW, child.danger ? 'text-danger' : 'text-text')}
+              className={cn(ROW, child.danger ? 'text-danger-text' : 'text-text')}
             >
               {child.icon ? (
-                <span className={cn('flex', child.danger ? 'text-danger' : 'text-text-dim')}>
+                <span className={cn('flex', child.danger ? 'text-danger-text' : 'text-text-dim')}>
                   {child.icon}
                 </span>
               ) : null}
@@ -592,10 +592,10 @@ export function ContextMenu({
               item.onSelect?.()
               onClose()
             }}
-            className={cn(ROW, item.danger ? 'text-danger' : 'text-text')}
+            className={cn(ROW, item.danger ? 'text-danger-text' : 'text-text')}
           >
             {item.icon ? (
-              <span className={cn('flex', item.danger ? 'text-danger' : 'text-text-dim')}>
+              <span className={cn('flex', item.danger ? 'text-danger-text' : 'text-text-dim')}>
                 {item.icon}
               </span>
             ) : null}

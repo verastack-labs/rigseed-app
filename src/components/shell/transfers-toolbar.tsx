@@ -89,7 +89,7 @@ export function TransfersToolbar({
       </Button>
 
       {hasSelection ? (
-        <span className="bg-accent-soft text-accent flex items-center gap-1.5 rounded-chip py-1 pr-1 pl-3 text-[11.5px] font-semibold">
+        <span className="bg-accent-soft text-accent-text flex items-center gap-1.5 rounded-chip py-1 pr-1 pl-3 text-[11.5px] font-semibold">
           <span className="font-mono tabular-nums">{selectedCount}</span> selected
           <button
             type="button"

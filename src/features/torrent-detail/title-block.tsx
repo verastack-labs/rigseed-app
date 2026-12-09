@@ -99,7 +99,7 @@ export function TitleBlock({ torrent, className }: TitleBlockProps) {
           {torrent.name}
         </h1>
         <div className="flex shrink-0 flex-col items-end gap-1">
-          <span className="font-mono text-[40px] leading-none font-bold text-accent">
+          <span className="font-mono text-[40px] leading-none font-bold text-accent-text">
             {formatPercent(torrent.progress)}
           </span>
           <span className="font-mono text-[11px] text-text-dim">

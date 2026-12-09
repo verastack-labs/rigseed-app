@@ -7,9 +7,9 @@ const valueVariants = cva('font-mono text-[17px] font-semibold tabular-nums', {
   variants: {
     tone: {
       default: 'text-text',
-      accent: 'text-accent',
-      accent2: 'text-accent2',
-      warn: 'text-warn',
+      accent: 'text-accent-text',
+      accent2: 'text-accent2-text',
+      warn: 'text-warn-text',
       dim: 'text-text-dim',
     },
   },

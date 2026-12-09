@@ -47,12 +47,12 @@ export function FilterRow({
           style={{ background: dot }}
         />
       ) : (
-        <span className={cn('flex shrink-0', active ? 'text-accent' : 'text-text-dim')}>{icon}</span>
+        <span className={cn('flex shrink-0', active ? 'text-accent-text' : 'text-text-dim')}>{icon}</span>
       )}
       <span
         className={cn(
           'min-w-0 flex-1 truncate text-[12.5px]',
-          active ? 'text-accent font-semibold' : 'text-text font-medium',
+          active ? 'text-accent-text font-semibold' : 'text-text font-medium',
         )}
       >
         {label}

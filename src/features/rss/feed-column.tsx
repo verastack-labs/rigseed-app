@@ -121,7 +121,7 @@ export function FeedColumn({
                   </span>
                 </span>
                 {unread > 0 ? (
-                  <span className="shrink-0 rounded-chip bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] text-accent tabular-nums">
+                  <span className="shrink-0 rounded-chip bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] text-accent-text tabular-nums">
                     {unread}
                   </span>
                 ) : null}
@@ -177,7 +177,10 @@ export function FeedColumn({
         </span>
         <span className="flex-1" />
         <span
-          className={cn('font-mono text-[10.5px]', processing ? 'text-text-dimmer' : 'text-warn')}
+          className={cn(
+            'font-mono text-[10.5px]',
+            processing ? 'text-text-dimmer' : 'text-warn-text',
+          )}
           title={
             processing
               ? undefined

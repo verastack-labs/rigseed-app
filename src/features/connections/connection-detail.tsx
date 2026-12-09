@@ -80,7 +80,7 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
       <span
         className={cn(
           'truncate font-mono text-[13px] font-medium',
-          accent ? 'text-accent' : 'text-text',
+          accent ? 'text-accent-text' : 'text-text',
         )}
       >
         {value}
@@ -100,14 +100,14 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
 function ErrorCard({ test }: { test: Extract<TestResult, { ok: false }> }) {
   return (
     <div className="flex shrink-0 items-start gap-3 rounded-xl border border-danger bg-danger-soft px-[17px] py-[15px]">
-      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger">
+      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-text">
         <icons.alert className="size-[15px]" strokeWidth={2.2} />
       </span>
       <div className="flex flex-1 flex-col gap-1">
         <span className="text-[12.5px] font-semibold text-text">Could not reach this instance</span>
         <span className="text-[11.5px] leading-[1.5] text-text-dim">{test.reason}</span>
       </div>
-      <span className="shrink-0 font-mono text-[10.5px] text-danger">{test.endpoint}</span>
+      <span className="shrink-0 font-mono text-[10.5px] text-danger-text">{test.endpoint}</span>
     </div>
   )
 }
@@ -160,7 +160,7 @@ export function ConnectionDetail({
           <span
             className={cn(
               'flex size-[44px] shrink-0 items-center justify-center rounded-[11px]',
-              failed ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent',
+              failed ? 'bg-danger-soft text-danger-text' : 'bg-accent-soft text-accent-text',
             )}
           >
             <Icon className="size-[21px]" strokeWidth={1.9} />

@@ -208,7 +208,7 @@ export function RuleEditor({
               className="flex items-center gap-3 border-t border-line px-[18px] py-2.5 first:border-t-0"
             >
               {verdict.caught ? (
-                <icons.complete className="size-[15px] shrink-0 text-ok" strokeWidth={2} />
+                <icons.complete className="size-[15px] shrink-0 text-ok-text" strokeWidth={2} />
               ) : (
                 <icons.clear className="size-[15px] shrink-0 text-text-dimmer" strokeWidth={2} />
               )}

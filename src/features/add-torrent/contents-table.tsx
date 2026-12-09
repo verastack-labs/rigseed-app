@@ -65,7 +65,7 @@ export function ContentsTable({ entries, priorities, onChange }: ContentsTablePr
                 <icons.folder
                   className={cn(
                     'size-[13px] shrink-0',
-                    skipped ? 'text-text-dimmer' : 'text-accent',
+                    skipped ? 'text-text-dimmer' : 'text-accent-text',
                   )}
                   strokeWidth={2}
                 />
@@ -101,8 +101,8 @@ export function ContentsTable({ entries, priorities, onChange }: ContentsTablePr
                     'rounded-md px-2.5 py-1 text-[11px] font-semibold',
                     'transition-colors duration-quick disabled:pointer-events-none',
                     priority === PRIORITY.max
-                      ? 'bg-accent-soft text-accent'
-                      : 'bg-surface2 text-text-dim hover:text-accent',
+                      ? 'bg-accent-soft text-accent-text'
+                      : 'bg-surface2 text-text-dim hover:text-accent-text',
                   )}
                 >
                   {PRIORITY_LABEL[priority]}

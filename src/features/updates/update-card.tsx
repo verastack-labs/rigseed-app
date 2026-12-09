@@ -191,9 +191,9 @@ function Outcome({
       <Icon
         className={cn(
           'mt-[1px] size-[13px] shrink-0',
-          tone === 'ok' && 'text-ok',
-          tone === 'warn' && 'text-warn',
-          tone === 'danger' && 'text-danger',
+          tone === 'ok' && 'text-ok-text',
+          tone === 'warn' && 'text-warn-text',
+          tone === 'danger' && 'text-danger-text',
         )}
         strokeWidth={2}
       />
@@ -206,7 +206,7 @@ function Outcome({
 function Warning({ text }: { text: string | null }) {
   if (!text) return null
   return (
-    <p className="flex items-start gap-2 text-[12px] text-warn">
+    <p className="flex items-start gap-2 text-[12px] text-warn-text">
       <icons.alert className="mt-[1px] size-[12px] shrink-0" strokeWidth={2} />
       <span>{text}</span>
     </p>

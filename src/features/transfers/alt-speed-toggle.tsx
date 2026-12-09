@@ -51,8 +51,8 @@ export function AltSpeedToggle({ active, onToggle, offline, className }: AltSpee
         'text-[11.5px] font-semibold transition-colors duration-quick',
         'disabled:pointer-events-none disabled:opacity-45',
         active
-          ? 'border-accent bg-accent-soft text-accent'
-          : 'border-line bg-surface2 text-text-dim hover:bg-accent-soft hover:text-accent',
+          ? 'border-accent bg-accent-soft text-accent-text'
+          : 'border-line bg-surface2 text-text-dim hover:bg-accent-soft hover:text-accent-text',
         className,
       )}
     >

@@ -71,7 +71,7 @@ export function Splash() {
       role="status"
       aria-live="polite"
     >
-      <div className="text-accent">
+      <div className="text-accent-text">
         <BrandMark size={56} />
       </div>
       <p className="text-text-dim text-sm">Starting rigseed</p>

@@ -53,7 +53,7 @@ export function NavRail({ expanded, onToggle, children, brand, className }: NavR
       >
         {brand ? (
           <div className="mb-2 flex h-10 items-center gap-[11px] overflow-hidden px-2">
-            <span className="text-accent flex w-6 shrink-0 justify-center">{brand}</span>
+            <span className="text-accent-text flex w-6 shrink-0 justify-center">{brand}</span>
             <span
               className={cn(
                 'text-text text-[15px] font-bold whitespace-nowrap',

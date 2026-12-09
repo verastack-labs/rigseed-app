@@ -185,7 +185,7 @@ export function Settings() {
     return (
       <div className="p-6">
         {error ? (
-          <p className="text-[12.5px] text-danger">Could not read preferences: {error}</p>
+          <p className="text-[12.5px] text-danger-text">Could not read preferences: {error}</p>
         ) : (
           <Skeleton rows={8} rowHeight={44} />
         )}
@@ -224,7 +224,7 @@ export function Settings() {
               className={cn(
                 'flex items-center gap-2.5 rounded-[9px] px-[11px] py-[9px] text-left',
                 'transition-colors duration-quick',
-                active ? 'bg-accent-soft text-accent' : 'text-text-dim hover:bg-surface2',
+                active ? 'bg-accent-soft text-accent-text' : 'text-text-dim hover:bg-surface2',
               )}
             >
               <Glyph className="size-[15px] shrink-0" strokeWidth={2} />

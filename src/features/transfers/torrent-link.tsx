@@ -39,7 +39,7 @@ export function TorrentLink({ hash, name, stretch, className }: TorrentLinkProps
       to={`/torrent/${hash}`}
       title={name}
       className={cn(
-        'text-text transition-colors duration-quick hover:text-accent',
+        'text-text transition-colors duration-quick hover:text-accent-text',
         stretch && "after:absolute after:inset-0 after:content-['']",
         className,
       )}

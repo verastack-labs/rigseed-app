@@ -14,7 +14,7 @@ const iconButtonVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center rounded-lg border',
     'transition-[background-color,color,border-color] duration-quick',
-    'hover:text-accent',
+    'hover:text-accent-text',
     'disabled:pointer-events-none disabled:opacity-45',
   ],
   {
@@ -25,7 +25,7 @@ const iconButtonVariants = cva(
         lg: 'size-[34px]',
       },
       active: {
-        true: 'bg-accent-soft border-accent text-accent',
+        true: 'bg-accent-soft border-accent text-accent-text',
         false: 'bg-surface2 border-line text-text-dim',
       },
     },

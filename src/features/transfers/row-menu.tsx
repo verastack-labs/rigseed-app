@@ -183,7 +183,7 @@ export function RowMenu({ torrent, actions }: { torrent: Torrent; actions: Torre
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={toggle}
-        className="flex size-6 items-center justify-center rounded-md text-text-dim transition-colors duration-quick hover:bg-surface2 hover:text-accent"
+        className="flex size-6 items-center justify-center rounded-md text-text-dim transition-colors duration-quick hover:bg-surface2 hover:text-accent-text"
       >
         <MoreVertical className="size-4" strokeWidth={2} />
       </button>

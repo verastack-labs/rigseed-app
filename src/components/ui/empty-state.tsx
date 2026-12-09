@@ -32,7 +32,7 @@ export function EmptyState({ icon, title, body, action, tone = 'accent', classNa
         <span
           className={cn(
             'bg-surface2 flex size-[46px] items-center justify-center rounded-3xl',
-            tone === 'warn' ? 'text-warn' : 'text-text-dimmer',
+            tone === 'warn' ? 'text-warn-text' : 'text-text-dimmer',
           )}
         >
           {icon}

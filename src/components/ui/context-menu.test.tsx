@@ -212,8 +212,8 @@ describe('ContextMenu', () => {
   it('uses the danger colour rather than the accent for destructive items', () => {
     render(<ContextMenu items={items} open onClose={vi.fn()} />)
     const remove = screen.getByRole('menuitem', { name: 'Remove' })
-    expect(remove.className).toContain('text-danger')
-    expect(remove.className).not.toContain('text-accent')
+    expect(remove.className).toContain('text-danger-text')
+    expect(remove.className).not.toContain('text-accent-text')
   })
 
   it('sits above the page chrome and below a modal', () => {

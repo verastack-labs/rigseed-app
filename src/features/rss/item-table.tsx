@@ -147,7 +147,7 @@ export function ItemTable({
 
             <span className="flex justify-end">
               {added ? (
-                <span className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-[11px] font-semibold text-ok">
+                <span className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-[11px] font-semibold text-ok-text">
                   <icons.complete className="size-[13px]" strokeWidth={2} />
                   In app
                 </span>

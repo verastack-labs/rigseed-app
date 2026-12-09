@@ -39,9 +39,9 @@ export interface InstanceColumnProps {
 }
 
 const STATUS: Record<InstanceStatus, { tone: string; label: string }> = {
-  online: { tone: 'text-ok', label: 'Online' },
-  connecting: { tone: 'text-warn', label: 'Connecting' },
-  refused: { tone: 'text-danger', label: 'Refused' },
+  online: { tone: 'text-ok-text', label: 'Online' },
+  connecting: { tone: 'text-warn-text', label: 'Connecting' },
+  refused: { tone: 'text-danger-text', label: 'Refused' },
   offline: { tone: 'text-text-dimmer', label: 'Offline' },
   unknown: { tone: 'text-text-dimmer', label: 'Not tested' },
 }
@@ -117,7 +117,7 @@ export function InstanceColumn({
                   'flex size-[34px] shrink-0 items-center justify-center rounded-[9px]',
                   // Filled for the connection in use, so active and merely
                   // selected stay distinguishable.
-                  active ? 'bg-accent-soft text-accent' : 'bg-surface2 text-text-dim',
+                  active ? 'bg-accent-soft text-accent-text' : 'bg-surface2 text-text-dim',
                 )}
               >
                 <Icon className="size-4" strokeWidth={2} />
