@@ -1,7 +1,12 @@
+import { useEffect, useRef } from 'react'
+
 import { Button } from '@/components/ui/button'
 import { ACCENTS, type AccentKey, type Mode } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { useThemeStore, type Layout } from '@/state/theme-store'
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 const MODES: { key: Mode; title: string; hint: string }[] = [
   { key: 'dark', title: 'Dark', hint: 'Default. Warm charcoal surfaces.' },
@@ -27,8 +32,39 @@ const LAYOUTS: { key: Layout; title: string; hint: string; ribbon?: boolean }[] 
 export function SetupModal() {
   const { mode, accent, defaultLayout, onboardingCompleted } = useThemeStore()
   const { setMode, setAccent, setDefaultLayout, completeOnboarding } = useThemeStore()
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  // Modal means modal for the keyboard too: focus lands inside on open and Tab
+  // cycles within the card, as in the shared Dialog. Without this, Tab walked
+  // straight out into the app behind the scrim, which aria-modal had already
+  // told a screen reader was not there.
+  useEffect(() => {
+    if (onboardingCompleted) return
+    cardRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
+  }, [onboardingCompleted])
 
   if (onboardingCompleted) return null
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // Escape is Skip, which is safe: the choices have already applied.
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      completeOnboarding()
+      return
+    }
+    if (event.key !== 'Tab') return
+    const items = Array.from(cardRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])
+    if (items.length === 0) return
+    const first = items[0]!
+    const last = items[items.length - 1]!
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
 
   return (
     <div
@@ -37,16 +73,18 @@ export function SetupModal() {
       role="presentation"
     >
       <div
+        ref={cardRef}
         role="dialog"
         aria-modal="true"
         aria-label="Set up your look"
+        onKeyDown={onKeyDown}
         className={cn(
           'bg-surface border-line flex w-[720px] max-w-full flex-col gap-6 overflow-hidden',
           'rounded-[18px] border px-8 pt-[30px] pb-6 shadow-[var(--shadow-modal)]',
         )}
       >
         <header className="flex flex-col gap-2">
-          <span className="text-accent text-[10.5px] font-bold tracking-[0.08em] uppercase">
+          <span className="text-accent-text text-[10.5px] font-bold tracking-[0.08em] uppercase">
             First run
           </span>
           <h1 className="text-text text-[23px] font-bold">Set up your look</h1>
@@ -96,13 +134,15 @@ export function SetupModal() {
           <span className="text-text-dimmer text-[10px] font-bold tracking-[0.08em] uppercase">
             Theme colour
           </span>
-          <div role="radiogroup" aria-label="Theme colour" className="grid grid-cols-8 gap-2">
+          {/* Toggle buttons rather than role="radio": a radio group promises
+              arrow-key movement, which these never had, so a keyboard user
+              was told one thing and given another. */}
+          <div role="group" aria-label="Theme colour" className="grid grid-cols-8 gap-2">
             {ACCENTS.map((a) => (
               <button
                 key={a.key}
                 type="button"
-                role="radio"
-                aria-checked={accent === a.key}
+                aria-pressed={accent === a.key}
                 onClick={() => setAccent(a.key as AccentKey)}
                 className="flex flex-col items-center gap-1.5"
               >
@@ -121,7 +161,7 @@ export function SetupModal() {
                 <span
                   className={cn(
                     'text-center text-[10.5px] font-semibold',
-                    accent === a.key ? 'text-accent' : 'text-text-dim',
+                    accent === a.key ? 'text-accent-text' : 'text-text-dim',
                   )}
                 >
                   {a.label}
@@ -160,7 +200,10 @@ export function SetupModal() {
                     torrents
                   </span>
                 ) : null}
-                <span className="text-text text-[13px] font-semibold">{l.title}</span>
+                <span className="text-text text-[13px] font-semibold">
+                  {l.title}
+                  {l.ribbon ? <span className="sr-only">, recommended if you are new to torrents</span> : null}
+                </span>
                 <span className="text-text-dim max-w-[9rem] text-[11.5px]">{l.hint}</span>
               </button>
             ))}
